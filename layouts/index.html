@@ -1,0 +1,240 @@
+{{ define "main" }}
+  <!-- 1. CINEMATIC GAME-STUDIO HERO -->
+  <section class="hero" aria-label="Studio showcase hero">
+    <div class="hero-backdrop" aria-hidden="true">
+      <img
+        class="hero-bg-img"
+        src="{{ "images/hero-forest.jpg" | relURL }}"
+        alt=""
+        fetchpriority="high"
+        width="1920"
+        height="1080"
+      >
+      <div class="hero-vignette"></div>
+      <div class="hero-grid-overlay"></div>
+      <canvas class="hero-canvas" id="studio-particles" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="container hero-inner">
+      <div class="hero-hud-row">
+        <div class="hero-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>{{ site.Params.companyName }}</span>
+          <span class="pill-sep" aria-hidden="true">×</span>
+          <span class="text-emerald">{{ site.Params.studioName }}</span>
+        </div>
+
+        <!-- WCAG 2.2.2 Pause/Play control for persistent ambient canvas & marquee motion -->
+        <button type="button" class="motion-toggle" data-motion-toggle>
+          <span class="motion-icon" aria-hidden="true">❚❚</span>
+          <span data-motion-label>Pause ambient motion</span>
+        </button>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="hero-line">We Engineer</span>
+        <span class="hero-line hero-gradient">Bold Software</span>
+        <span class="hero-line">&amp; Living <span class="hero-accent-pine">Game Worlds</span></span>
+      </h1>
+
+      <p class="hero-lead">
+        <strong>Bach Duong Solutions</strong> builds high-performance software platforms, cloud architectures, and interactive apps — while our game studio <strong>PineTreeStudio</strong> crafts atmospheric, unforgettable games for players worldwide.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-lg btn-pine" href="#games">
+          <span>Explore Games</span>
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="btn btn-lg btn-cyan" href="#projects">
+          <span>View Projects</span>
+        </a>
+        <a class="btn btn-lg btn-ghost" href="{{ "/about/" | relURL }}">
+          <span>Our Story</span>
+        </a>
+      </div>
+
+      <div class="hero-stats" aria-label="Studio highlights">
+        <div class="stat-item">
+          <span class="stat-value" data-count-to="2">2</span>
+          <span class="stat-label">Creative Divisions</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" data-count-to="{{ len (where site.RegularPages "Section" "games") }}">{{ len (where site.RegularPages "Section" "games") }}</span>
+          <span class="stat-label">Original Game Titles</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" data-count-to="{{ len (where site.RegularPages "Section" "projects") }}">{{ len (where site.RegularPages "Section" "projects") }}</span>
+          <span class="stat-label">Flagship Tech Projects</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">60<span class="stat-unit">fps</span></span>
+          <span class="stat-label">Craft Standard</span>
+        </div>
+      </div>
+    </div>
+
+    <a class="scroll-cue" href="#intro" aria-label="Scroll to company introduction">
+      <span class="scroll-cue-mouse" aria-hidden="true"></span>
+      <span>Scroll to Enter</span>
+    </a>
+  </section>
+
+  <!-- 2. SHORT COMPANY INTRODUCTION (DUAL IDENTITY) -->
+  <section class="section intro-section" id="intro">
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-kicker">01 // WHO WE ARE</span>
+        <h2 class="section-title">Two Disciplines. One Studio Mindset.</h2>
+        <p class="section-subtitle">
+          We unite rigorous software engineering with the artistry, polish, and tactile feel of an independent game studio.
+        </p>
+      </div>
+
+      <div class="dual-grid">
+        <article class="division-card division-bds reveal-on-scroll" data-tilt-card>
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="division-top">
+            <span class="division-badge badge-bds">Software &amp; Engineering</span>
+            <span class="division-code">BDS // CORE</span>
+          </div>
+          <h3 class="division-title">Bach Duong Solutions</h3>
+          <p class="division-text">
+            Our technology powerhouse delivering resilient web platforms, cloud infrastructure, real-time telemetry, and cross-platform mobile applications engineered for scale and speed.
+          </p>
+          <ul class="division-list">
+            <li>Cloud-native microservices &amp; high-throughput APIs</li>
+            <li>Interactive web apps, dashboards &amp; design systems</li>
+            <li>DevOps automation, observability &amp; game backend ops</li>
+          </ul>
+          <a class="division-cta" href="{{ "/projects/" | relURL }}">
+            <span>See Engineering Projects</span>
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </article>
+
+        <article class="division-card division-pine reveal-on-scroll" data-tilt-card>
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="division-top">
+            <span class="division-badge badge-pine">Game Development Studio</span>
+            <span class="division-code">PTS // REALMS</span>
+          </div>
+          <h3 class="division-title">PineTreeStudio</h3>
+          <p class="division-text">
+            Our creative game studio dedicated to original IP—blending evocative art direction, tight moment-to-moment gameplay, and atmospheric worlds built to linger in memory.
+          </p>
+          <ul class="division-list">
+            <li>Original PC, Console &amp; Mobile game titles</li>
+            <li>Custom stylized shaders, worldbuilding &amp; reactive audio</li>
+            <li>Community-driven playtests &amp; player-first design</li>
+          </ul>
+          <a class="division-cta" href="{{ "/games/" | relURL }}">
+            <span>Enter PineTreeStudio</span>
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PINETREESTUDIO GAMES SHOWCASE -->
+  <section class="section games-section" id="games">
+    <div class="container">
+      <div class="section-header-row reveal-on-scroll">
+        <div>
+          <span class="section-kicker kicker-pine">02 // PINETREESTUDIO</span>
+          <h2 class="section-title">Featured Games</h2>
+          <p class="section-subtitle">
+            Worlds forged with atmospheric lighting, responsive controls, and hand-crafted mechanics.
+          </p>
+        </div>
+        <a class="btn btn-ghost" href="{{ "/games/" | relURL }}">
+          <span>All Games</span>
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="showcase-grid">
+        {{ $games := (where site.RegularPages "Section" "games").ByWeight }}
+        {{ range $games }}
+          {{ partial "game-card.html" . }}
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TECH & ENGINE MARQUEE -->
+  <section class="marquee-band" aria-label="Engines and technologies we use">
+    <div class="marquee-track" data-marquee-track>
+      {{ $techs := slice "Unreal Engine 5" "Unity" "Godot 4" "Go" "Rust" "TypeScript" "WebGL" "Flutter" "Kubernetes" "ClickHouse" "Hugo" "Stylized Shaders" }}
+      <div class="marquee-group">
+        {{ range $techs }}
+          <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>{{ . }}</span>
+        {{ end }}
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        {{ range $techs }}
+          <span class="marquee-item"><span class="marquee-dot"></span>{{ . }}</span>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. BACH DUONG SOLUTIONS PROJECTS SHOWCASE -->
+  <section class="section projects-section" id="projects">
+    <div class="container">
+      <div class="section-header-row reveal-on-scroll">
+        <div>
+          <span class="section-kicker kicker-cyan">03 // BACH DUONG SOLUTIONS</span>
+          <h2 class="section-title">Engineering Projects</h2>
+          <p class="section-subtitle">
+            Production software systems, real-time data pipelines, and digital products built for scale.
+          </p>
+        </div>
+        <a class="btn btn-ghost" href="{{ "/projects/" | relURL }}">
+          <span>All Projects</span>
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="showcase-grid">
+        {{ $projects := (where site.RegularPages "Section" "projects").ByWeight }}
+        {{ range $projects }}
+          {{ partial "project-card.html" . }}
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CTA BANNER -->
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta-banner reveal-on-scroll">
+        <div class="cta-glow" aria-hidden="true"></div>
+        <span class="section-kicker">04 // START A COLLABORATION</span>
+        <h2 class="cta-title">Have a bold software vision or game idea?</h2>
+        <p class="cta-text">
+          Whether you need an enterprise engineering partner at <strong>Bach Duong Solutions</strong> or want to follow the next release from <strong>PineTreeStudio</strong>, our doors are open.
+        </p>
+        <div class="cta-actions">
+          <a class="btn btn-lg btn-glow" href="mailto:{{ site.Params.email }}">
+            <span>Get in Touch</span>
+          </a>
+          <a class="btn btn-lg btn-ghost" href="{{ "/about/" | relURL }}">
+            <span>About the Team</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+{{ end }}

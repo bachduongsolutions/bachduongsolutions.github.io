@@ -1,0 +1,77 @@
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Params.companyName }} and {{ site.Params.studioName }} Home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+          <rect width="36" height="36" rx="9" fill="url(#brand-grad)" fill-opacity="0.14" stroke="url(#brand-grad)" stroke-width="1.5"/>
+          <path d="M18 6 L27 20 H21.5 L26 28 H10 L14.5 20 H9 Z" fill="#10b981"/>
+          <rect x="16.2" y="28" width="3.6" height="3.8" rx="1" fill="#38bdf8"/>
+          <defs>
+            <linearGradient id="brand-grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#38bdf8"/>
+              <stop offset="1" stop-color="#10b981"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-primary">{{ site.Params.companyName }}</span>
+        <span class="brand-divider" aria-hidden="true">×</span>
+        <span class="brand-studio">{{ site.Params.studioName }}</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <ul class="nav-list">
+        {{ $current := . }}
+        {{ range site.Menus.main }}
+          {{ $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}
+          <li>
+            <a class="nav-link{{ if $active }} is-active{{ end }}" href="{{ .URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>
+              {{ .Name }}
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-sm btn-glow" href="{{ "/about/#contact" | relURL }}">
+        <span>Start a Quest</span>
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-menu-toggle
+      >
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <div class="container mobile-nav-inner">
+      <ul class="mobile-nav-list">
+        {{ $current := . }}
+        {{ range site.Menus.main }}
+          {{ $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}
+          <li>
+            <a class="mobile-nav-link{{ if $active }} is-active{{ end }}" href="{{ .URL | relURL }}">
+              {{ .Name }}
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+      <a class="btn btn-glow mobile-cta" href="{{ "/about/#contact" | relURL }}">Start a Quest</a>
+    </div>
+  </div>
+</header>

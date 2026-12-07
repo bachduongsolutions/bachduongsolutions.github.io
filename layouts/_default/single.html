@@ -1,0 +1,100 @@
+{{ define "main" }}
+  {{ $accent := .Params.accent | default "#10b981" }}
+  {{ $isGame := eq .Section "games" }}
+  <article class="detail-page" style="--detail-accent: {{ $accent }};">
+    <section class="detail-hero">
+      <div class="container">
+        <a class="back-link" href="{{ (printf "/%s/" .Section) | relURL }}">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+            <path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Back to {{ if $isGame }}Games{{ else }}Projects{{ end }}</span>
+        </a>
+
+        <div class="detail-header-grid">
+          <div>
+            <div class="detail-badges">
+              <span class="studio-tag {{ if $isGame }}studio-pine{{ else }}studio-bds{{ end }}">{{ .Params.studio }}</span>
+              <span class="badge badge-meta">{{ .Params.status }}</span>
+              <span class="badge badge-meta">{{ with .Params.release_year }}{{ . }}{{ else }}{{ .Params.year }}{{ end }}</span>
+            </div>
+            <h1 class="detail-title">{{ .Title }}</h1>
+            <p class="detail-summary">{{ .Params.summary }}</p>
+          </div>
+        </div>
+
+        {{ with .Params.cover }}
+          <div class="detail-cover-wrap reveal-on-scroll">
+            <img src="{{ . | relURL }}" alt="{{ $.Title }} showcase artwork" width="1280" height="720" fetchpriority="high">
+          </div>
+        {{ end }}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container about-layout">
+        <div class="prose-card reveal-on-scroll">
+          {{ .Content }}
+
+          {{ $list := .Params.features | default .Params.highlights }}
+          {{ with $list }}
+            <h3>Key Highlights</h3>
+            <ul class="highlight-list">
+              {{ range . }}
+                <li>{{ . }}</li>
+              {{ end }}
+            </ul>
+          {{ end }}
+        </div>
+
+        <aside class="about-sidebar">
+          <div class="spec-card reveal-on-scroll">
+            <h2 class="spec-card-title">{{ if $isGame }}Game Specs{{ else }}Project Specs{{ end }}</h2>
+            <dl class="spec-dl">
+              <div>
+                <dt>Studio</dt>
+                <dd>{{ .Params.studio }}</dd>
+              </div>
+              <div>
+                <dt>{{ if $isGame }}Genre{{ else }}Category{{ end }}</dt>
+                <dd>{{ with .Params.genre }}{{ . }}{{ else }}{{ .Params.category }}{{ end }}</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>{{ .Params.status }}</dd>
+              </div>
+              {{ with .Params.engine }}
+                <div>
+                  <dt>Engine</dt>
+                  <dd>{{ . }}</dd>
+                </div>
+              {{ end }}
+              {{ with .Params.platforms }}
+                <div>
+                  <dt>Platforms</dt>
+                  <dd>{{ delimit . ", " }}</dd>
+                </div>
+              {{ end }}
+              {{ with .Params.stack }}
+                <div>
+                  <dt>Tech Stack</dt>
+                  <dd>{{ delimit . ", " }}</dd>
+                </div>
+              {{ end }}
+            </dl>
+          </div>
+
+          <div class="spec-card reveal-on-scroll">
+            <h2 class="spec-card-title">Interested?</h2>
+            <p class="spec-card-text">
+              {{ if $isGame }}Want press kits, playtest access, or publishing details for {{ .Title }}?{{ else }}Want to build a similar high-performance solution with Bach Duong Solutions?{{ end }}
+            </p>
+            <a class="btn btn-glow full-width" href="mailto:{{ site.Params.email }}?subject={{ .Title | urlquery }}">
+              <span>Contact Team</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </article>
+{{ end }}

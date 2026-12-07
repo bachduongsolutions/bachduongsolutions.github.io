@@ -1,0 +1,26 @@
+{{ define "main" }}
+  <section class="page-hero page-hero-pine">
+    <div class="container">
+      <span class="section-kicker kicker-pine">PINETREESTUDIO // CATALOG</span>
+      <h1 class="page-title">{{ .Title }}</h1>
+      <p class="page-subtitle">{{ .Params.subtitle | default .Description }}</p>
+
+      <div class="filter-bar" role="group" aria-label="Filter games by release status" data-filter-group>
+        <button type="button" class="filter-chip is-active" data-filter="all">All Games</button>
+        <button type="button" class="filter-chip" data-filter="released">Released</button>
+        <button type="button" class="filter-chip" data-filter="early-access">Early Access</button>
+        <button type="button" class="filter-chip" data-filter="in-development">In Development</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="showcase-grid" data-filter-grid>
+        {{ range .Pages.ByWeight }}
+          {{ partial "game-card.html" . }}
+        {{ end }}
+      </div>
+    </div>
+  </section>
+{{ end }}

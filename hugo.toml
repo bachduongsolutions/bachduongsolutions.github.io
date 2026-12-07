@@ -1,0 +1,43 @@
+baseURL = 'https://bachduongsolutions.github.io/'
+defaultContentLanguage = 'en'
+title = 'Bach Duong Solutions × PineTreeStudio'
+enableRobotsTXT = true
+enableEmoji = false
+disableKinds = ['taxonomy', 'term']
+
+[params]
+  description = 'Bach Duong Solutions & PineTreeStudio — Engineering scalable software solutions and crafting unforgettable indie games.'
+  companyName = 'Bach Duong Solutions'
+  studioName = 'PineTreeStudio'
+  tagline = 'Engineering Tomorrow. Playing Beyond.'
+  email = 'hello@bachduongsolutions.com'
+  location = 'Vietnam'
+  github = 'https://github.com/bachduongsolutions'
+  twitter = 'https://x.com/pinetreestudio'
+  discord = 'https://discord.gg/pinetreestudio'
+
+[menus]
+  [[menus.main]]
+    name = 'Home'
+    pageRef = '/'
+    weight = 10
+  [[menus.main]]
+    name = 'Games'
+    pageRef = '/games'
+    weight = 20
+  [[menus.main]]
+    name = 'Projects'
+    pageRef = '/projects'
+    weight = 30
+  [[menus.main]]
+    name = 'About'
+    pageRef = '/about'
+    weight = 40
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[build]
+  writeStats = true

@@ -1,0 +1,76 @@
+{{ $accent := .Params.accent | default "#38bdf8" }}
+{{ $catSlug := .Params.category | urlize }}
+{{ $stack := delimit (.Params.stack | default (slice)) " · " }}
+<article
+  class="showcase-card project-card reveal-on-scroll"
+  style="--card-accent: {{ $accent }};"
+  data-tilt-card
+  data-filter-item="{{ $catSlug }}"
+>
+  <div class="card-spotlight" aria-hidden="true"></div>
+
+  <div class="card-media">
+    <img
+      src="{{ .Params.cover | relURL }}"
+      alt="{{ .Title }} visual preview"
+      loading="lazy"
+      decoding="async"
+      width="800"
+      height="450"
+    >
+    <div class="card-media-overlay" aria-hidden="true"></div>
+    <div class="card-badges">
+      <span class="badge badge-tech">{{ .Params.category }}</span>
+      <span class="badge badge-meta">{{ .Params.year }}</span>
+    </div>
+    <button
+      type="button"
+      class="card-quick-btn"
+      data-preview-trigger
+      data-title="{{ .Title }}"
+      data-studio="{{ .Params.studio }}"
+      data-kind="Project"
+      data-subtitle="{{ .Params.category }}"
+      data-status="{{ .Params.status }}"
+      data-meta="{{ $stack }}"
+      data-summary="{{ .Params.summary }}"
+      data-cover="{{ .Params.cover | relURL }}"
+      data-accent="{{ $accent }}"
+      data-url="{{ .RelPermalink }}"
+      data-features="{{ delimit (.Params.highlights | default (slice)) "|" }}"
+      aria-label="Quick preview {{ .Title }}"
+    >
+      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+        <path d="M10 4.5C5.8 4.5 2.5 10 2.5 10s3.3 5.5 7.5 5.5 7.5-5.5 7.5-5.5-3.3-5.5-7.5-5.5Z" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="10" cy="10" r="2.2" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <span>Inspect</span>
+    </button>
+  </div>
+
+  <div class="card-body">
+    <div class="card-eyebrow">
+      <span class="studio-tag studio-bds">{{ .Params.studio }}</span>
+      <span class="card-genre">{{ .Params.status }}</span>
+    </div>
+    <h3 class="card-title">
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </h3>
+    <p class="card-summary">{{ .Params.summary }}</p>
+
+    <div class="card-tags">
+      {{ range .Params.stack }}
+        <span class="pill">{{ . }}</span>
+      {{ end }}
+    </div>
+
+    <div class="card-footer">
+      <a class="card-link" href="{{ .RelPermalink }}">
+        <span>View Case Study</span>
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,54 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="{{ "/" | relURL }}">
+          <span class="brand-text">
+            <span class="brand-primary">{{ site.Params.companyName }}</span>
+            <span class="brand-divider" aria-hidden="true">×</span>
+            <span class="brand-studio">{{ site.Params.studioName }}</span>
+          </span>
+        </a>
+        <p class="footer-desc">
+          Engineering resilient software platforms at <strong>Bach Duong Solutions</strong> and crafting atmospheric interactive worlds at <strong>PineTreeStudio</strong>.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Explore</h2>
+        <ul class="footer-links">
+          {{ range site.Menus.main }}
+            <li><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>
+          {{ end }}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Divisions</h2>
+        <ul class="footer-links">
+          <li><a href="{{ "/games/" | relURL }}">PineTreeStudio Games</a></li>
+          <li><a href="{{ "/projects/" | relURL }}">Bach Duong Solutions Projects</a></li>
+          <li><a href="{{ "/about/" | relURL }}">Company &amp; Philosophy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Connect</h2>
+        <ul class="footer-links">
+          <li><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></li>
+          <li><a href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="{{ site.Params.twitter }}" target="_blank" rel="noopener noreferrer">X / Twitter</a></li>
+          <li><a href="{{ site.Params.discord }}" target="_blank" rel="noopener noreferrer">Discord Community</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ now.Year }} {{ site.Params.companyName }} &amp; {{ site.Params.studioName }}. Built with Hugo for GitHub Pages.</p>
+      <p class="footer-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        All systems &amp; game realms operational
+      </p>
+    </div>
+  </div>
+</footer>

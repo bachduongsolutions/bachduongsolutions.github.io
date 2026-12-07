@@ -1,0 +1,51 @@
+{{ define "main" }}
+  <section class="page-hero page-hero-dual">
+    <div class="container">
+      <span class="section-kicker">COMPANY PROFILE</span>
+      <h1 class="page-title">{{ site.Params.companyName }} <span class="text-emerald">×</span> {{ site.Params.studioName }}</h1>
+      <p class="page-subtitle">{{ .Params.subtitle | default .Description }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-layout">
+      <article class="prose-card reveal-on-scroll">
+        {{ .Content }}
+      </article>
+
+      <aside class="about-sidebar">
+        <div class="spec-card reveal-on-scroll">
+          <h2 class="spec-card-title">Studio Facts</h2>
+          <dl class="spec-dl">
+            <div>
+              <dt>Company</dt>
+              <dd>{{ site.Params.companyName }}</dd>
+            </div>
+            <div>
+              <dt>Game Studio</dt>
+              <dd>{{ site.Params.studioName }}</dd>
+            </div>
+            <div>
+              <dt>Base</dt>
+              <dd>{{ site.Params.location }}</dd>
+            </div>
+            <div>
+              <dt>Core Focus</dt>
+              <dd>Software Engineering &amp; Original Games</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="spec-card reveal-on-scroll" id="contact">
+          <h2 class="spec-card-title">Start a Conversation</h2>
+          <p class="spec-card-text">
+            Looking to collaborate on a software platform, game co-development, or publishing? Reach out directly.
+          </p>
+          <a class="btn btn-glow full-width" href="mailto:{{ site.Params.email }}">
+            <span>{{ site.Params.email }}</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+{{ end }}

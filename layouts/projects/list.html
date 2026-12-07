@@ -1,0 +1,27 @@
+{{ define "main" }}
+  <section class="page-hero page-hero-cyan">
+    <div class="container">
+      <span class="section-kicker kicker-cyan">BACH DUONG SOLUTIONS // PORTFOLIO</span>
+      <h1 class="page-title">{{ .Title }}</h1>
+      <p class="page-subtitle">{{ .Params.subtitle | default .Description }}</p>
+
+      <div class="filter-bar" role="group" aria-label="Filter projects by category" data-filter-group>
+        <button type="button" class="filter-chip is-active" data-filter="all">All Projects</button>
+        <button type="button" class="filter-chip" data-filter="enterprise-platform">Enterprise Platform</button>
+        <button type="button" class="filter-chip" data-filter="data-cloud">Data &amp; Cloud</button>
+        <button type="button" class="filter-chip" data-filter="devops-infrastructure">DevOps &amp; Infra</button>
+        <button type="button" class="filter-chip" data-filter="mobile-web-app">Mobile &amp; Web</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="showcase-grid" data-filter-grid>
+        {{ range .Pages.ByWeight }}
+          {{ partial "project-card.html" . }}
+        {{ end }}
+      </div>
+    </div>
+  </section>
+{{ end }}
