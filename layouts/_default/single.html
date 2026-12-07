@@ -8,7 +8,7 @@
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
             <path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>Back to {{ if $isGame }}Games{{ else }}Projects{{ end }}</span>
+          <span>Back to {{ if $isGame }}Games{{ else }}Apps &amp; Projects{{ end }}</span>
         </a>
 
         <div class="detail-header-grid">
@@ -16,10 +16,28 @@
             <div class="detail-badges">
               <span class="studio-tag {{ if $isGame }}studio-pine{{ else }}studio-bds{{ end }}">{{ .Params.studio }}</span>
               <span class="badge badge-meta">{{ .Params.status }}</span>
-              <span class="badge badge-meta">{{ with .Params.release_year }}{{ . }}{{ else }}{{ .Params.year }}{{ end }}</span>
+              {{ with .Params.version }}<span class="badge badge-meta">{{ . }}</span>{{ end }}
             </div>
-            <h1 class="detail-title">{{ .Title }}</h1>
+            <div class="detail-title-row">
+              {{ with .Params.icon }}
+                <img class="app-icon app-icon-lg" src="{{ . | relURL }}" alt="" width="64" height="64">
+              {{ end }}
+              <h1 class="detail-title">{{ .Title }}</h1>
+            </div>
             <p class="detail-summary">{{ .Params.summary }}</p>
+
+            <div class="detail-cta-row">
+              {{ with .Params.play_store }}
+                <a class="btn btn-pine" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+                  <span>Get it on Google Play</span>
+                </a>
+              {{ end }}
+              {{ with .Params.website }}
+                <a class="btn btn-cyan" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+                  <span>Visit Official Website</span>
+                </a>
+              {{ end }}
+            </div>
           </div>
         </div>
 
@@ -49,48 +67,50 @@
 
         <aside class="about-sidebar">
           <div class="spec-card reveal-on-scroll">
-            <h2 class="spec-card-title">{{ if $isGame }}Game Specs{{ else }}Project Specs{{ end }}</h2>
+            <h2 class="spec-card-title">{{ if $isGame }}Game Info{{ else }}App Info{{ end }}</h2>
             <dl class="spec-dl">
               <div>
-                <dt>Studio</dt>
+                <dt>Publisher</dt>
                 <dd>{{ .Params.studio }}</dd>
               </div>
               <div>
                 <dt>{{ if $isGame }}Genre{{ else }}Category{{ end }}</dt>
                 <dd>{{ with .Params.genre }}{{ . }}{{ else }}{{ .Params.category }}{{ end }}</dd>
               </div>
-              <div>
-                <dt>Status</dt>
-                <dd>{{ .Params.status }}</dd>
-              </div>
-              {{ with .Params.engine }}
+              {{ with .Params.version }}
                 <div>
-                  <dt>Engine</dt>
+                  <dt>Version</dt>
                   <dd>{{ . }}</dd>
                 </div>
               {{ end }}
               {{ with .Params.platforms }}
                 <div>
-                  <dt>Platforms</dt>
+                  <dt>Platform</dt>
                   <dd>{{ delimit . ", " }}</dd>
                 </div>
               {{ end }}
               {{ with .Params.stack }}
                 <div>
-                  <dt>Tech Stack</dt>
+                  <dt>Highlights</dt>
                   <dd>{{ delimit . ", " }}</dd>
+                </div>
+              {{ end }}
+              {{ with .Params.package_id }}
+                <div>
+                  <dt>Package ID</dt>
+                  <dd><code>{{ . }}</code></dd>
                 </div>
               {{ end }}
             </dl>
           </div>
 
           <div class="spec-card reveal-on-scroll">
-            <h2 class="spec-card-title">Interested?</h2>
+            <h2 class="spec-card-title">Support &amp; Feedback</h2>
             <p class="spec-card-text">
-              {{ if $isGame }}Want press kits, playtest access, or publishing details for {{ .Title }}?{{ else }}Want to build a similar high-performance solution with Bach Duong Solutions?{{ end }}
+              Have a question or suggestion for {{ .Title }}? Reach out directly to our team.
             </p>
             <a class="btn btn-glow full-width" href="mailto:{{ site.Params.email }}?subject={{ .Title | urlquery }}">
-              <span>Contact Team</span>
+              <span>Contact Support</span>
             </a>
           </div>
         </aside>

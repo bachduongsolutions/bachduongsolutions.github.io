@@ -1,5 +1,5 @@
 ---
 title: "PineTreeStudio Games"
-subtitle: "Original worlds, tactile gameplay, and atmospheric storytelling."
-description: "Explore games developed and published by PineTreeStudio."
+subtitle: "Original mobile games published on Google Play."
+description: "Explore games developed and published by PineTreeStudio on Google Play."
 ---

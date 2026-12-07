@@ -1,5 +1,5 @@
 {{ define "main" }}
-  <!-- 1. CINEMATIC GAME-STUDIO HERO -->
+  <!-- 1. GAME-STUDIO HERO -->
   <section class="hero" aria-label="Studio showcase hero">
     <div class="hero-backdrop" aria-hidden="true">
       <img
@@ -32,13 +32,13 @@
       </div>
 
       <h1 class="hero-title">
-        <span class="hero-line">We Engineer</span>
-        <span class="hero-line hero-gradient">Bold Software</span>
-        <span class="hero-line">&amp; Living <span class="hero-accent-pine">Game Worlds</span></span>
+        <span class="hero-line">Practical Apps</span>
+        <span class="hero-line hero-gradient">&amp; Indie Mobile</span>
+        <span class="hero-line"><span class="hero-accent-pine">Game Worlds</span></span>
       </h1>
 
       <p class="hero-lead">
-        <strong>Bach Duong Solutions</strong> builds high-performance software platforms, cloud architectures, and interactive apps — while our game studio <strong>PineTreeStudio</strong> crafts atmospheric, unforgettable games for players worldwide.
+        <strong>Bach Duong Solutions</strong> builds clean, offline-friendly mobile apps and software tools, while <strong>PineTreeStudio</strong> crafts original arcade and puzzle games on Google Play.
       </p>
 
       <div class="hero-actions">
@@ -49,29 +49,25 @@
           </svg>
         </a>
         <a class="btn btn-lg btn-cyan" href="#projects">
-          <span>View Projects</span>
+          <span>Explore Apps</span>
         </a>
-        <a class="btn btn-lg btn-ghost" href="{{ "/about/" | relURL }}">
-          <span>Our Story</span>
+        <a class="btn btn-lg btn-ghost" href="{{ site.Params.playStore }}" target="_blank" rel="noopener noreferrer">
+          <span>Google Play Store</span>
         </a>
       </div>
 
-      <div class="hero-stats" aria-label="Studio highlights">
+      <div class="hero-stats" aria-label="Studio catalog summary">
         <div class="stat-item">
-          <span class="stat-value" data-count-to="2">2</span>
-          <span class="stat-label">Creative Divisions</span>
+          <span class="stat-value">{{ len (where site.RegularPages "Section" "games") }}</span>
+          <span class="stat-label">Games on Google Play</span>
         </div>
         <div class="stat-item">
-          <span class="stat-value" data-count-to="{{ len (where site.RegularPages "Section" "games") }}">{{ len (where site.RegularPages "Section" "games") }}</span>
-          <span class="stat-label">Original Game Titles</span>
+          <span class="stat-value">{{ len (where site.RegularPages "Section" "projects") }}</span>
+          <span class="stat-label">Apps Published</span>
         </div>
         <div class="stat-item">
-          <span class="stat-value" data-count-to="{{ len (where site.RegularPages "Section" "projects") }}">{{ len (where site.RegularPages "Section" "projects") }}</span>
-          <span class="stat-label">Flagship Tech Projects</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-value">60<span class="stat-unit">fps</span></span>
-          <span class="stat-label">Craft Standard</span>
+          <span class="stat-value">100<span class="stat-unit">%</span></span>
+          <span class="stat-label">Offline-First Utilities</span>
         </div>
       </div>
     </div>
@@ -82,14 +78,14 @@
     </a>
   </section>
 
-  <!-- 2. SHORT COMPANY INTRODUCTION (DUAL IDENTITY) -->
+  <!-- 2. SHORT COMPANY INTRODUCTION -->
   <section class="section intro-section" id="intro">
     <div class="container">
       <div class="section-header reveal-on-scroll">
-        <span class="section-kicker">01 // WHO WE ARE</span>
-        <h2 class="section-title">Two Disciplines. One Studio Mindset.</h2>
+        <span class="section-kicker">01 // ABOUT US</span>
+        <h2 class="section-title">Small Team. Focused Craft.</h2>
         <p class="section-subtitle">
-          We unite rigorous software engineering with the artistry, polish, and tactile feel of an independent game studio.
+          We build straightforward, privacy-respecting apps alongside original mobile games under one roof.
         </p>
       </div>
 
@@ -97,20 +93,15 @@
         <article class="division-card division-bds reveal-on-scroll" data-tilt-card>
           <div class="card-spotlight" aria-hidden="true"></div>
           <div class="division-top">
-            <span class="division-badge badge-bds">Software &amp; Engineering</span>
-            <span class="division-code">BDS // CORE</span>
+            <span class="division-badge badge-bds">Apps &amp; Software</span>
+            <span class="division-code">BDS</span>
           </div>
           <h3 class="division-title">Bach Duong Solutions</h3>
           <p class="division-text">
-            Our technology powerhouse delivering resilient web platforms, cloud infrastructure, real-time telemetry, and cross-platform mobile applications engineered for scale and speed.
+            Independent software studio focused on practical, lightweight health and fitness utilities—like BLE smart scale exporting and camera-based heart rate monitoring—that work offline without clutter.
           </p>
-          <ul class="division-list">
-            <li>Cloud-native microservices &amp; high-throughput APIs</li>
-            <li>Interactive web apps, dashboards &amp; design systems</li>
-            <li>DevOps automation, observability &amp; game backend ops</li>
-          </ul>
           <a class="division-cta" href="{{ "/projects/" | relURL }}">
-            <span>See Engineering Projects</span>
+            <span>View Apps &amp; Projects</span>
             <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
               <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -120,20 +111,15 @@
         <article class="division-card division-pine reveal-on-scroll" data-tilt-card>
           <div class="card-spotlight" aria-hidden="true"></div>
           <div class="division-top">
-            <span class="division-badge badge-pine">Game Development Studio</span>
-            <span class="division-code">PTS // REALMS</span>
+            <span class="division-badge badge-pine">Indie Game Studio</span>
+            <span class="division-code">PINETREE</span>
           </div>
           <h3 class="division-title">PineTreeStudio</h3>
           <p class="division-text">
-            Our creative game studio dedicated to original IP—blending evocative art direction, tight moment-to-moment gameplay, and atmospheric worlds built to linger in memory.
+            Our game studio crafting pick-up-and-play mobile experiences on Google Play, from wild-west arcade shooters to fantasy Match-3 puzzle adventures.
           </p>
-          <ul class="division-list">
-            <li>Original PC, Console &amp; Mobile game titles</li>
-            <li>Custom stylized shaders, worldbuilding &amp; reactive audio</li>
-            <li>Community-driven playtests &amp; player-first design</li>
-          </ul>
           <a class="division-cta" href="{{ "/games/" | relURL }}">
-            <span>Enter PineTreeStudio</span>
+            <span>See Our Games</span>
             <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
               <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -143,15 +129,15 @@
     </div>
   </section>
 
-  <!-- 3. PINETREESTUDIO GAMES SHOWCASE -->
+  <!-- 3. PINETREESTUDIO GAMES -->
   <section class="section games-section" id="games">
     <div class="container">
       <div class="section-header-row reveal-on-scroll">
         <div>
           <span class="section-kicker kicker-pine">02 // PINETREESTUDIO</span>
-          <h2 class="section-title">Featured Games</h2>
+          <h2 class="section-title">Games on Google Play</h2>
           <p class="section-subtitle">
-            Worlds forged with atmospheric lighting, responsive controls, and hand-crafted mechanics.
+            Original mobile games designed for quick, rewarding play sessions.
           </p>
         </div>
         <a class="btn btn-ghost" href="{{ "/games/" | relURL }}">
@@ -162,7 +148,7 @@
         </a>
       </div>
 
-      <div class="showcase-grid">
+      <div class="showcase-grid showcase-grid-2">
         {{ $games := (where site.RegularPages "Section" "games").ByWeight }}
         {{ range $games }}
           {{ partial "game-card.html" . }}
@@ -171,43 +157,43 @@
     </div>
   </section>
 
-  <!-- 4. TECH & ENGINE MARQUEE -->
-  <section class="marquee-band" aria-label="Engines and technologies we use">
+  <!-- 4. STUDIO MARQUEE -->
+  <section class="marquee-band" aria-label="Our released titles and focus areas">
     <div class="marquee-track" data-marquee-track>
-      {{ $techs := slice "Unreal Engine 5" "Unity" "Godot 4" "Go" "Rust" "TypeScript" "WebGL" "Flutter" "Kubernetes" "ClickHouse" "Hugo" "Stylized Shaders" }}
+      {{ $items := slice "Weird West Cat: Bounty Trail" "Mystic Realms: Puzzle Quest" "ScaleFile – Scale & FIT Export" "Pulse: Heart Rate Monitor" "PineTreeStudio" "Bach Duong Solutions" "Google Play" }}
       <div class="marquee-group">
-        {{ range $techs }}
+        {{ range $items }}
           <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>{{ . }}</span>
         {{ end }}
       </div>
       <div class="marquee-group" aria-hidden="true">
-        {{ range $techs }}
+        {{ range $items }}
           <span class="marquee-item"><span class="marquee-dot"></span>{{ . }}</span>
         {{ end }}
       </div>
     </div>
   </section>
 
-  <!-- 5. BACH DUONG SOLUTIONS PROJECTS SHOWCASE -->
+  <!-- 5. APPS & PROJECTS -->
   <section class="section projects-section" id="projects">
     <div class="container">
       <div class="section-header-row reveal-on-scroll">
         <div>
           <span class="section-kicker kicker-cyan">03 // BACH DUONG SOLUTIONS</span>
-          <h2 class="section-title">Engineering Projects</h2>
+          <h2 class="section-title">Apps &amp; Projects</h2>
           <p class="section-subtitle">
-            Production software systems, real-time data pipelines, and digital products built for scale.
+            Clean, offline-first health and fitness apps published on Google Play.
           </p>
         </div>
         <a class="btn btn-ghost" href="{{ "/projects/" | relURL }}">
-          <span>All Projects</span>
+          <span>All Apps</span>
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
             <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
       </div>
 
-      <div class="showcase-grid">
+      <div class="showcase-grid showcase-grid-2">
         {{ $projects := (where site.RegularPages "Section" "projects").ByWeight }}
         {{ range $projects }}
           {{ partial "project-card.html" . }}
@@ -221,17 +207,17 @@
     <div class="container">
       <div class="cta-banner reveal-on-scroll">
         <div class="cta-glow" aria-hidden="true"></div>
-        <span class="section-kicker">04 // START A COLLABORATION</span>
-        <h2 class="cta-title">Have a bold software vision or game idea?</h2>
+        <span class="section-kicker">04 // CONNECT</span>
+        <h2 class="cta-title">Follow our latest releases on Google Play</h2>
         <p class="cta-text">
-          Whether you need an enterprise engineering partner at <strong>Bach Duong Solutions</strong> or want to follow the next release from <strong>PineTreeStudio</strong>, our doors are open.
+          Have feedback, bug reports, or collaboration ideas for <strong>Bach Duong Solutions</strong> or <strong>PineTreeStudio</strong>? Drop us an email anytime.
         </p>
         <div class="cta-actions">
-          <a class="btn btn-lg btn-glow" href="mailto:{{ site.Params.email }}">
-            <span>Get in Touch</span>
+          <a class="btn btn-lg btn-glow" href="{{ site.Params.playStore }}" target="_blank" rel="noopener noreferrer">
+            <span>PineTree Studio on Google Play</span>
           </a>
-          <a class="btn btn-lg btn-ghost" href="{{ "/about/" | relURL }}">
-            <span>About the Team</span>
+          <a class="btn btn-lg btn-ghost" href="mailto:{{ site.Params.email }}">
+            <span>Email Us</span>
           </a>
         </div>
       </div>

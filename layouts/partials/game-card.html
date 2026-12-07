@@ -1,11 +1,11 @@
 {{ $accent := .Params.accent | default "#10b981" }}
-{{ $statusSlug := .Params.status | urlize }}
+{{ $genreSlug := .Params.genre | urlize }}
 {{ $platforms := delimit (.Params.platforms | default (slice)) " · " }}
 <article
   class="showcase-card game-card reveal-on-scroll"
   style="--card-accent: {{ $accent }};"
   data-tilt-card
-  data-filter-item="{{ $statusSlug }}"
+  data-filter-item="{{ $genreSlug }}"
 >
   <div class="card-spotlight" aria-hidden="true"></div>
 
@@ -20,8 +20,8 @@
     >
     <div class="card-media-overlay" aria-hidden="true"></div>
     <div class="card-badges">
-      <span class="badge badge-status status-{{ $statusSlug }}">{{ .Params.status }}</span>
-      <span class="badge badge-meta">{{ .Params.release_year }}</span>
+      <span class="badge badge-status">{{ .Params.genre }}</span>
+      <span class="badge badge-meta">{{ .Params.version | default .Params.release_year }}</span>
     </div>
     <button
       type="button"
@@ -30,9 +30,9 @@
       data-title="{{ .Title }}"
       data-studio="{{ .Params.studio }}"
       data-kind="Game"
-      data-subtitle="{{ .Params.genre }}"
+      data-subtitle="{{ .Params.genre }} · {{ .Params.version }}"
       data-status="{{ .Params.status }}"
-      data-meta="{{ $platforms }} • {{ .Params.engine }}"
+      data-meta="{{ $platforms }}"
       data-summary="{{ .Params.summary }}"
       data-cover="{{ .Params.cover | relURL }}"
       data-accent="{{ $accent }}"
@@ -49,31 +49,43 @@
   </div>
 
   <div class="card-body">
-    <div class="card-eyebrow">
-      <span class="studio-tag studio-pine">{{ .Params.studio }}</span>
-      <span class="card-genre">{{ .Params.genre }}</span>
+    <div class="card-header-row">
+      {{ with .Params.icon }}
+        <img class="app-icon" src="{{ . | relURL }}" alt="" width="48" height="48" loading="lazy">
+      {{ end }}
+      <div>
+        <div class="card-eyebrow">
+          <span class="studio-tag studio-pine">{{ .Params.studio }}</span>
+        </div>
+        <h3 class="card-title">
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </h3>
+      </div>
     </div>
-    <h3 class="card-title">
-      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-    </h3>
     <p class="card-summary">{{ .Params.summary }}</p>
 
     <div class="card-tags">
       {{ range .Params.platforms }}
         <span class="pill">{{ . }}</span>
       {{ end }}
-      {{ with .Params.engine }}
-        <span class="pill pill-engine">{{ . }}</span>
-      {{ end }}
+      <span class="pill pill-engine">{{ .Params.genre }}</span>
     </div>
 
-    <div class="card-footer">
+    <div class="card-footer card-footer-split">
       <a class="card-link" href="{{ .RelPermalink }}">
-        <span>Explore Game</span>
+        <span>Details</span>
         <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
           <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </a>
+      {{ with .Params.play_store }}
+        <a class="play-badge-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+          <span>Google Play</span>
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+            <path d="M4 3.5l8.5 4.5L4 12.5V3.5z" fill="currentColor"/>
+          </svg>
+        </a>
+      {{ end }}
     </div>
   </div>
 </article>
