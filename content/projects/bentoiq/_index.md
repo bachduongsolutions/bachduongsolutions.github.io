@@ -9,6 +9,7 @@ year: "2026"
 cover: "/images/app-bentoiq.png"
 icon: "/images/icon-bentoiq.png"
 package_id: "com.pinetreestudio.bentoiq"
+support_email: "bachduongsolutions+bentoiq@gmail.com"
 accent: "#8b5cf6"
 featured: true
 weight: 5

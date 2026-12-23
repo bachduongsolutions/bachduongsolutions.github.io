@@ -162,7 +162,7 @@
             <p class="spec-card-text">
               Have a question or suggestion for {{ .Title }}? Reach out directly to our team.
             </p>
-            <a class="btn btn-glow full-width" href="mailto:{{ site.Params.email }}?subject={{ .Title | urlquery }}">
+            <a class="btn btn-glow full-width" href="mailto:{{ .Params.support_email | default site.Params.email }}?subject={{ .Title | urlquery }}">
               <span>Contact Support</span>
             </a>
           </div>

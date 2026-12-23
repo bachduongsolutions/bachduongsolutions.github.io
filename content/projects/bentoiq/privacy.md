@@ -72,5 +72,5 @@ We may update this Privacy Policy from time to time to reflect app updates or le
 
 If you have any questions or privacy requests regarding BentoIQ, please contact us at:
 
-- **Email:** [bachduongsolutions@gmail.com](mailto:bachduongsolutions@gmail.com)
+- **Email:** [bachduongsolutions+bentoiq@gmail.com](mailto:bachduongsolutions+bentoiq@gmail.com)
 - **Website:** [https://bachduongsolutions.github.io/projects/bentoiq/](https://bachduongsolutions.github.io/projects/bentoiq/)

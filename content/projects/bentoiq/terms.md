@@ -62,5 +62,5 @@ We may update these Terms of Service from time to time. Continued use of the App
 
 For questions regarding these Terms of Service, please contact:
 
-- **Email:** [bachduongsolutions@gmail.com](mailto:bachduongsolutions@gmail.com)
+- **Email:** [bachduongsolutions+bentoiq@gmail.com](mailto:bachduongsolutions+bentoiq@gmail.com)
 - **Website:** [https://bachduongsolutions.github.io/projects/bentoiq/](https://bachduongsolutions.github.io/projects/bentoiq/)
