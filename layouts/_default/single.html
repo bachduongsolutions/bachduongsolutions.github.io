@@ -37,6 +37,16 @@
                   <span>Visit Official Website</span>
                 </a>
               {{ end }}
+              {{ with .Params.privacy_url }}
+                <a class="btn btn-ghost" href="{{ . | relURL }}">
+                  <span>Privacy Policy</span>
+                </a>
+              {{ end }}
+              {{ with .Params.terms_url }}
+                <a class="btn btn-ghost" href="{{ . | relURL }}">
+                  <span>Terms of Service</span>
+                </a>
+              {{ end }}
             </div>
           </div>
         </div>
@@ -62,6 +72,32 @@
                 <li>{{ . }}</li>
               {{ end }}
             </ul>
+          {{ end }}
+
+          {{ with .Params.videos }}
+            <div class="promo-videos-block">
+              <h3>Promo Videos</h3>
+              <div class="promo-videos-grid">
+                {{ range . }}
+                  <div class="video-card {{ if eq .aspect "9/16" }}video-card-portrait{{ else }}video-card-landscape{{ end }}">
+                    <div class="video-frame {{ if eq .aspect "9/16" }}video-frame-portrait{{ else }}video-frame-landscape{{ end }}">
+                      <iframe
+                        src="https://www.youtube-nocookie.com/embed/{{ .id }}?rel=0"
+                        title="{{ .title }}"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen
+                      ></iframe>
+                    </div>
+                    <div class="video-caption">
+                      <span>{{ .title }}</span>
+                      <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+                    </div>
+                  </div>
+                {{ end }}
+              </div>
+            </div>
           {{ end }}
         </div>
 
@@ -103,6 +139,23 @@
               {{ end }}
             </dl>
           </div>
+
+          {{ if or .Params.privacy_url .Params.terms_url }}
+            <div class="spec-card reveal-on-scroll">
+              <h2 class="spec-card-title">Legal &amp; Store Policies</h2>
+              <p class="spec-card-text">
+                Official documentation for Google Play, Apple App Store, and AdMob compliance.
+              </p>
+              <div class="legal-sidebar-links">
+                {{ with .Params.privacy_url }}
+                  <a class="btn btn-ghost full-width" href="{{ . | relURL }}">Privacy Policy</a>
+                {{ end }}
+                {{ with .Params.terms_url }}
+                  <a class="btn btn-ghost full-width" href="{{ . | relURL }}">Terms of Service</a>
+                {{ end }}
+              </div>
+            </div>
+          {{ end }}
 
           <div class="spec-card reveal-on-scroll">
             <h2 class="spec-card-title">Support &amp; Feedback</h2>

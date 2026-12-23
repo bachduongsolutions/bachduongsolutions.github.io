@@ -1887,3 +1887,123 @@ dialog::backdrop {
   flex-wrap: wrap;
   gap: 0.75rem;
 }
+
+/* ==========================================================================
+   Promo Videos & Legal Sub-Pages (BentoIQ)
+   ========================================================================== */
+.promo-videos-block {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.promo-videos-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 1rem;
+  align-items: start;
+}
+
+@media (min-width: 720px) {
+  .promo-videos-grid {
+    grid-template-columns: minmax(0, 1.7fr) minmax(210px, 0.72fr);
+  }
+}
+
+.video-card {
+  background: rgba(6, 9, 15, 0.72);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  background: #04070c;
+}
+
+.video-frame-landscape {
+  aspect-ratio: 16 / 9;
+}
+
+.video-frame-portrait {
+  aspect-ratio: 9 / 16;
+  max-height: 460px;
+  margin-inline: auto;
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.video-caption a {
+  color: var(--pine-bright);
+  white-space: nowrap;
+}
+
+.video-caption a:hover {
+  text-decoration: underline;
+}
+
+.legal-nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.legal-sidebar-links {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.legal-container {
+  max-width: 860px;
+}
+
+.legal-prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  margin: 1.5rem 0;
+}
+
+.legal-prose blockquote {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--pine-bright);
+  background: rgba(16, 185, 129, 0.08);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.legal-prose a {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-prose code {
+  padding: 0.15rem 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 5px;
+  color: #bae6fd;
+}

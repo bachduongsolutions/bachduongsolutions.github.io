@@ -1,0 +1,39 @@
+{{ define "main" }}
+  <article class="detail-page legal-page">
+    <section class="page-hero page-hero-dual">
+      <div class="container">
+        {{ with .Params.parent_url }}
+          <a class="back-link" href="{{ . | relURL }}">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+              <path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Back to {{ $.Params.app_name | default "Project" }}</span>
+          </a>
+        {{ end }}
+
+        <span class="section-kicker kicker-cyan">LEGAL // {{ .Params.app_name | default site.Params.companyName }}</span>
+        <h1 class="page-title">{{ .Title }}</h1>
+        {{ with .Params.effective_date }}
+          <p class="page-subtitle">Last updated: {{ . }}</p>
+        {{ end }}
+
+        <div class="legal-nav-pills">
+          {{ with .Params.parent_url }}
+            <a class="btn btn-sm btn-ghost" href="{{ . | relURL }}">App Overview</a>
+          {{ end }}
+          {{ with .Params.sibling_url }}
+            <a class="btn btn-sm btn-cyan" href="{{ . | relURL }}">{{ $.Params.sibling_label | default "Related Legal Document" }}</a>
+          {{ end }}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container legal-container">
+        <div class="prose-card legal-prose">
+          {{ .Content }}
+        </div>
+      </div>
+    </section>
+  </article>
+{{ end }}

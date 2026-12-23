@@ -62,8 +62,8 @@
           <span class="stat-label">Games on Google Play</span>
         </div>
         <div class="stat-item">
-          <span class="stat-value">{{ len (where site.RegularPages "Section" "projects") }}</span>
-          <span class="stat-label">Apps Published</span>
+          <span class="stat-value">{{ len (site.GetPage "/projects").Pages }}</span>
+          <span class="stat-label">Apps &amp; Projects</span>
         </div>
         <div class="stat-item">
           <span class="stat-value">100<span class="stat-unit">%</span></span>
@@ -160,7 +160,7 @@
   <!-- 4. STUDIO MARQUEE -->
   <section class="marquee-band" aria-label="Our released titles and focus areas">
     <div class="marquee-track" data-marquee-track>
-      {{ $items := slice "Weird West Cat: Bounty Trail" "Mystic Realms: Puzzle Quest" "ScaleFile – Scale & FIT Export" "Pulse: Heart Rate Monitor" "PineTreeStudio" "Bach Duong Solutions" "Google Play" }}
+      {{ $items := slice "BentoIQ: IQ Test & Brain Train" "Weird West Cat: Bounty Trail" "Mystic Realms: Puzzle Quest" "ScaleFile – Scale & FIT Export" "Pulse: Heart Rate Monitor" "PineTreeStudio" "Bach Duong Solutions" "Google Play" }}
       <div class="marquee-group">
         {{ range $items }}
           <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>{{ . }}</span>
@@ -193,8 +193,8 @@
         </a>
       </div>
 
-      <div class="showcase-grid showcase-grid-2">
-        {{ $projects := (where site.RegularPages "Section" "projects").ByWeight }}
+      <div class="showcase-grid">
+        {{ $projects := (site.GetPage "/projects").Pages.ByWeight }}
         {{ range $projects }}
           {{ partial "project-card.html" . }}
         {{ end }}
